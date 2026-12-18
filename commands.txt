@@ -1,0 +1,258 @@
+// create ns app in vc folder using 
+
+    npx create-expo-app@latest --template
+
+    cd ns 
+
+//to scan url in expo go app
+    npx expo start 
+
+// For screens & navigation
+
+npx expo install react-native-screens react-native-safe-area-context react-native-gesture-handler
+npm install @react-navigation/native
+npm install @react-navigation/stack
+
+npm install expo-build-properties 
+
+
+// in app.json 
+
+"plugins": [
+      [
+      "expo-build-properties",
+       {
+          "android": {
+            "minSdkVersion": 26,
+            "cmakeVersion": "3.31.6"
+          }
+        }
+      ]
+    ]
+
+
+-----------------------------------------------------------------
+
+Photo Capturing and saving in server using Xampp 
+
+Screen Name : CameraScreen.js 
+
+1. npm install react-native-vision-camera
+2. npm install react-native-nitro-modules react-native-nitro-image
+
+3. npx expo install expo-media-library
+4. npx expo install react-native-svg
+5. npx expo install expo-file-system
+
+
+//Add Permissions in app.json
+    
+    "ios": {
+        "infoPlist": {
+        "NSCameraUsageDescription": "$(PRODUCT_NAME) needs access to your Camera to capture photos and videos.",
+        "NSMicrophoneUsageDescription": "$(PRODUCT_NAME) needs access to your Microphone to record audio for video recordings.",
+        }
+    }
+
+    "android": {
+        "permissions": ["android.permission.CAMERA", "android.permission.RECORD_AUDIO"]
+    }
+
+-----------------------------------------------------------------------------------
+
+Facial landmark  Detector 
+
+Screen Name : NativeFaceDetectorScreen.js
+
+npm install react-native-vision-camera-face-detector
+
+----------------------------------------------------------------------------------
+
+Random Action Challenges like blink eyes, turn left-right, etc
+
+Screen Name : RandomActionChallengeScreen.js
+
+npm install react-native-vision-camera-face-detector
+
+---------------------------------------------------------------------------------------
+
+Basic Setup for Execu torch - computer vision models 
+
+npm install react-native-executorch react-native-worklets react-native-blob-util
+
+//in app.json
+
+{
+  "expo": {
+    "name": "ExecuTorchApp",
+    "slug": "executorch-app",
+    "newArchEnabled": true,
+    "android": {
+      "package": "com.example.executorchapp"
+    }
+  }
+}
+
+/////////////////////////////////////////////////////////////////
+
+Image Embedding
+
+Screen Name : ImageSimilarityScreen.js
+
+npx expo install expo-image-picker
+npm install @shopify/react-native-skia
+npm install react-native-worklets react-native-blob-util
+
+// create babel.config.js and add the below lines
+
+module.exports = function (api) {
+  api.cache(true);
+
+  return {
+    presets: ['babel-preset-expo'],
+    plugins: [
+      'react-native-worklets/plugin',
+    ],
+  };
+};
+
+-------------------------------------------------------
+
+Image Classification Screen 
+
+Screen Name : ImageClassificationScreen.js
+
+npx expo install expo-image-picker
+npm install react-native-nitro-image react-native-nitro-modules 
+npx expo install @shopify/react-native-skia
+
+--------------------------------------------------------
+
+Object Detection Screen
+
+Screen Name : ObjectDetectionScreen.js
+
+npx expo install react-native-worklets
+npm install expo-image-picker
+npx expo install @shopify/react-native-skia
+
+-------------------------------------------------------------
+
+Pose & KeyPoints Screen 
+
+Screen Name : PoseDetectionScreen.js 
+
+npx expo install expo-image-picker @shopify/react-native-skia react-native-svg
+
+--------------------------------------------------------------
+OCR Screen
+
+Screen Name : OCRScreen.js 
+
+npx expo install expo-image-picker @shopify/react-native-skia react-native-svg
+
+--------------------------------------------------------------
+
+Semantic Segmentation Screen
+
+Screen Name : SemanticSegmentationScreen.js 
+
+Uses - DEEPLAB_V3_RESNET50
+
+npx expo install expo-image-picker @shopify/react-native-skia
+
+--------------------------------------------------------------
+
+Instance Segmentation Screen
+
+Screen Name : InstanceSegmentationScreen.js
+
+Uses :   YOLO26 Nano Segmentation
+         FASTSAM.S.DEFAULT model ( doesn't display categories )
+
+npx expo install expo-image-picker @shopify/react-native-skia
+
+----------------------------------------------------------
+
+Neural Style Transfer Screen 
+
+Screen Name : StyleTransferScreen.js
+
+Uses Candy model 
+
+npx expo install expo-image-picker
+npm install react-native-executorch @shopify/react-native-skia
+
+----------------------------------------------------------------
+
+Image Embeddings Screen 
+
+Screen Name : ImageSimilarityScreen.js
+
+Model - CLIP ViT-B/32
+
+npx expo install expo-image-picker
+npm install react-native-executorch @shopify/react-native-skia
+
+-------------------------------------------------------------
+
+Text to Image Screen 
+
+Screen Name : TextToImageScreen.js
+
+Uses SDXS_512_DREAMSHAPER model 
+
+npm install react-native-executorch @shopify/react-native-skia
+
+--------------------------------------------------------------
+
+Image InPainting Screen ( fills a region of a photo with content that matches its surroundings )
+
+Screen Name : ImageInpaintingScreen.js
+Uses MI-GAN model 
+
+npx expo install expo-image-picker react-native-svg
+
+Note : The mask is grayscale, not RGBA.
+
+------------------------------------------------------------------
+
+Real Time Camera Processing 
+
+Screen Name : CameraIntegrationScreen.js
+
+npm install react-native-vision-camera react-native-vision-camera-resizer react-native-vision-camera-worklets react-native-nitro-modules
+npx expo install expo-build-properties
+
+// in app.json 
+
+{
+  "expo": {
+    "android": {
+      "permissions": [
+        "android.permission.CAMERA"
+      ]
+    },
+    "ios": {
+      "infoPlist": {
+        "NSCameraUsageDescription": "This app uses the camera for real-time AI object detection."
+      }
+    },
+     "plugins": [
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "minSdkVersion": 26
+          }
+        }
+      ]
+    ]
+  }
+}
+
+Note : combines VisionCamera v5 + VisionCamera Resizer + Worklets and uses YOLO26 Nano at 384×384
+
+
+
+
